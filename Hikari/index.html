@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBT Companion - Terapia Dialéctico Conductual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(to bottom, #eff6ff, #faf5ff);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 28rem;
+            margin: 0 auto;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container-with-nav {
+            padding-bottom: 5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Botones */
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #14b8a6;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #0d9488;
+        }
+
+        .btn-crisis {
+            background: linear-gradient(to right, #fb7185, #fb923c);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        .btn-crisis:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+ 
+        .btn-secondary {
+            background: white;
+            color: #475569;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            border: 2px solid #cbd5e1;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        .btn-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            text-align: left;
+            display: block;
+        }
+
+        .btn-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-home-action {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            text-align: center;
+            color: white;
+        }
+
+        .btn-home-action:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Inputs */
+        input[type="email"],
+        input[type="password"],
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        /* Navbar inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 2px solid #cbd5e1;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 28rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .nav-item {
+            padding: 0.75rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        .nav-item:hover {
+            color: #475569;
+        }
+
+        .nav-item.active {
+            color: #14b8a6;
+        }
+
+        .nav-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Banners */
+        .banner-offline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #f59e0b;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            z-index: 50;
+            font-size: 0.875rem;
+        }
+
+        .banner-syncing {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            z-index: 50;
+        }
+
+        /* Alert box */
+        .alert {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: #fde68a;
+            color: #92400e;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border-color: #bfdbfe;
+            color: #1e3a8a;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #cbd5e1;
+        }
+
+        .progress-bar.active {
+            background: #14b8a6;
+        }
+
+        /* Range slider */
+        input[type="range"] {
+            width: 100%;
+            height: 0.75rem;
+            border-radius: 0.5rem;
+            appearance: none;
+            cursor: pointer;
+            background: linear-gradient(to right, #10b981 0%, #fbbf24 30%, #f97316 60%, #ef4444 100%);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            border: none;
+        }
+
+        /* Utility classes */
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+
+        .space-y-6 > * + * {
+            margin-top: 1.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        /* Emotion badges */
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .emotion-btn {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            border: 2px solid #cbd5e1;
+            background: white;
+            color: #475569;
+            font-size: 0.75rem;
+        }
+
+        .emotion-btn.selected {
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Intensity display */
+        .intensity-display {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .intensity-number {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Toggle switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 2.75rem;
+            height: 1.5rem;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: 0.3s;
+            border-radius: 9999px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 1.25rem;
+            width: 1.25rem;
+            left: 0.125rem;
+            bottom: 0.125rem;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #14b8a6;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(1.25rem);
+        }
+
+        /* Filter pills */
+        .filter-pills {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            background: white;
+            color: #475569;
+            border: 2px solid #cbd5e1;
+        }
+
+        .filter-pill.active {
+            background: #14b8a6;
+            color: white;
+            border-color: #14b8a6;
+        }
+
+        /* Card with shadow */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 1.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Back button */
+        .back-btn {
+            background: none;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem;
+            width: auto;
+        }
+
+        .back-btn:hover {
+            color: #1e293b;
+        }
+
+        /* Search input */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #94a3b8;
+        }
+
+        .search-input {
+            padding-left: 2.5rem;
+        }
+
+        /* Gradient backgrounds */
+        .bg-gradient-rose {
+            background: linear-gradient(to right, #fb7185, #fb923c);
+        }
+
+        .bg-gradient-teal {
+            background: linear-gradient(to right, #2dd4bf, #10b981);
+        }
+
+        .bg-gradient-purple {
+            background: linear-gradient(to right, #c084fc, #818cf8);
+        }
+
+        .bg-gradient-blue {
+            background: linear-gradient(to right, #60a5fa, #22d3ee);
+        }
+
+        .bg-gradient-green {
+            background: linear-gradient(to right, #10b981, #059669);
+        }
+
+        .bg-gradient-orange {
+            background: linear-gradient(to right, #fb923c, #ea580c);
+        }
+
+        .bg-gradient-yellow {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+        }
+
+        /* Skills/Emotion category badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+
+        .badge-teal {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        /* Divider */
+        .divider {
+            position: relative;
+            margin: 1.5rem 0;
+        }
+
+        .divider-line {
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .divider-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(to bottom, #eff6ff, #faf5ff);
+            padding: 0 1rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner offline -->
+    <div id="offline-banner" class="banner-offline hidden">
+        ⚠️ Modo sin conexión - Los datos se sincronizarán cuando vuelvas a estar en línea
+    </div>
+
+    <!-- Banner sincronizando -->
+    <div id="syncing-banner" class="banner-syncing hidden">
+        🔄 Sincronizando...
+    </div>
+
+    <!-- Screen: Welcome -->
+    <div id="screen-welcome" class="container">
+        <div style="display: flex; flex-direction: column; justify-content: center; min-height: 100vh;">
+            <div class="text-center mb-8">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🌱</div>
+                <h1 style="color: #1e293b; margin-bottom: 0.75rem;">DBT Companion</h1>
+                <p style="color: #64748b;">
+                    Tu espacio seguro para practicar habilidades de Terapia Dialéctico Conductual
+                </p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <button class="btn-primary" onclick="app.navigateTo('login')">
+                    Entrar
+                </button>
+
+                <button class="btn-crisis" onclick="app.navigateTo('crisis')">
+                    🆘 Modo Crisis Inmediato
+                </button>
+
+                <button class="btn-secondary">
+                    <div class="flex items-center justify-between" style="justify-content: center;">
+                        <span>ℹ️ Información / Ayuda</span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="alert alert-warning text-center">
+                ⚠️ Esta web es un prototipo del flujo de la app móvil DBT.
+                No sustituye la atención profesional.
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen: Login -->
+    <div id="screen-login" class="container hidden">
+        <button class="back-btn" onclick="app.navigateTo('welcome')">
+            ← Volver
+        </button>
+
+        <div class="text-center mb-8">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+            <h1 class="mb-2">Iniciar Sesión</h1>
+            <p style="color: #64748b;">Accede a tu espacio personal</p>
+        </div>
+
+        <form onsubmit="app.handleLogin(event)" class="space-y-4 mb-6">
+            <div>
+                <label for="email" style="display: block; color: #475569; margin-bottom: 0.5rem;">
+                    Correo electrónico
+                </label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="tu@email.com"
+                />
+            </div>
+
+            <div>
+                <label for="password" style="display: block; color: #475569; margin-bottom: 0.5rem;">
+                    Contraseña
+                </label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                />
+            </div>
+
+            <button type="button" style="background: none; border: none; color: #14b8a6; cursor: pointer; padding: 0;">
+                ¿Olvidaste tu contraseña?
+            </button>
+
+            <button type="submit" class="btn-primary">
+                Entrar
+            </button>
+        </form>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-text">o</div>
+        </div>
+
+        <button class="btn-secondary" onclick="app.handleBiometricLogin()">
+            🔒 Autenticar con biometría (simulación)
+        </button>
+    </div>
+
+    <!-- Screen: Home -->
+    <div id="screen-home" class="container container-with-nav hidden">
+        <div class="mb-8 text-center">
+            <h1 style="color: #1e293b; margin-bottom: 0.5rem;">Bienvenido/a</h1>
+            <p style="color: #64748b;">¿Cómo te sientes hoy?</p>
+        </div>
+
+        <div class="space-y-4">
+            <button class="btn-home-action bg-gradient-rose" onclick="app.navigateTo('crisis')">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🆘</div>
+                <div style="font-size: 1.125rem; margin-bottom: 0.25rem;">Modo Crisis</div>
+                <p style="font-size: 0.875rem; opacity: 0.9;">Necesito ayuda ahora</p>
+            </button>
+
+            <button class="btn-home-action bg-gradient-teal" onclick="app.navigateTo('skills')">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧘</div>
+                <div style="font-size: 1.125rem; margin-bottom: 0.25rem;">Practicar Habilidades</div>
+                <p style="font-size: 0.875rem; opacity: 0.9;">Ejercicios DBT guiados</p>
+            </button>
+
+            <button class="btn-home-action bg-gradient-purple" onclick="app.navigateTo('diary')">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📔</div>
+                <div style="font-size: 1.125rem; margin-bottom: 0.25rem;">Diario EMO</div>
+                <p style="font-size: 0.875rem; opacity: 0.9;">Registra tus emociones</p>
+            </button>
+
+            <button class="btn-home-action bg-gradient-blue" onclick="app.navigateTo('statistics')">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                <div style="font-size: 1.125rem; margin-bottom: 0.25rem;">Estadísticas</div>
+                <p style="font-size: 0.875rem; opacity: 0.9;">Tu progreso y análisis</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen: Crisis Mode -->
+    <div id="screen-crisis" class="container container-with-nav hidden">
+        <div id="crisis-content">
+            <!-- El contenido de crisis se genera dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Screen: Skills Practice -->
+    <div id="screen-skills" class="container container-with-nav hidden">
+        <div id="skills-content">
+            <!-- El contenido de habilidades se genera dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Screen: Emotional Diary -->
+    <div id="screen-diary" class="container container-with-nav hidden">
+        <div id="diary-content">
+            <!-- El contenido del diario se genera dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Screen: Statistics -->
+    <div id="screen-statistics" class="container container-with-nav hidden">
+        <h1 class="mb-4">Estadísticas</h1>
+        
+        <div class="filter-pills mb-4">
+            <button class="filter-pill active">Semana</button>
+            <button class="filter-pill">Mes</button>
+            <button class="filter-pill">Año</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card bg-gradient-rose">
+                <div class="stat-number">10</div>
+                <div class="text-sm" style="opacity: 0.9;">Crisis esta semana</div>
+            </div>
+            <div class="stat-card bg-gradient-teal">
+                <div class="stat-number">6.2</div>
+                <div class="text-sm" style="opacity: 0.9;">Intensidad promedio</div>
+            </div>
+            <div class="stat-card bg-gradient-purple">
+                <div class="stat-number">51</div>
+                <div class="text-sm" style="opacity: 0.9;">Habilidades usadas</div>
+            </div>
+            <div class="stat-card bg-gradient-blue">
+                <div class="stat-number">28</div>
+                <div class="text-sm" style="opacity: 0.9;">Registros EMO</div>
+            </div>
+        </div>
+
+        <div class="card mb-6">
+            <h2 class="mb-4">Frecuencia de Crisis</h2>
+            <div style="text-align: center; padding: 2rem; color: #64748b;">
+                📊 Gráfico de línea (datos de la semana)
+            </div>
+        </div>
+
+        <div class="card mb-6">
+            <h2 class="mb-4">Habilidades Más Usadas</h2>
+            <div class="space-y-3">
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm">Respiración Pausada</span>
+                        <span class="text-sm" style="color: #64748b;">15 veces</span>
+                    </div>
+                    <div style="width: 100%; background: #cbd5e1; border-radius: 9999px; height: 0.75rem; overflow: hidden;">
+                        <div style="width: 100%; height: 100%; background: #14b8a6; border-radius: 9999px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm">TIP</span>
+                        <span class="text-sm" style="color: #64748b;">12 veces</span>
+                    </div>
+                    <div style="width: 100%; background: #cbd5e1; border-radius: 9999px; height: 0.75rem; overflow: hidden;">
+                        <div style="width: 80%; height: 100%; background: #06b6d4; border-radius: 9999px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm">Anclaje 5-4-3-2-1</span>
+                        <span class="text-sm" style="color: #64748b;">10 veces</span>
+                    </div>
+                    <div style="width: 100%; background: #cbd5e1; border-radius: 9999px; height: 0.75rem; overflow: hidden;">
+                        <div style="width: 67%; height: 100%; background: #8b5cf6; border-radius: 9999px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mb-6">
+            <h3 style="color: #1e3a8a; margin-bottom: 0.5rem;">💡 Insights</h3>
+            <ul class="text-sm" style="color: #1e3a8a; padding-left: 1rem;">
+                <li>Tus crisis tienden a ocurrir más los miércoles</li>
+                <li>Has usado la Respiración Pausada con éxito 15 veces</li>
+                <li>Tu intensidad emocional ha disminuido un 15% este mes</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2 class="mb-4 flex items-center gap-2">
+                <span>📥</span>
+                <span>Exportar Datos</span>
+            </h2>
+            <div style="display: flex; gap: 0.75rem;">
+                <button class="btn-primary" style="background: #f43f5e; flex: 1;" onclick="alert('Exportando PDF...')">
+                    📄 Exportar PDF
+                </button>
+                <button class="btn-primary" style="flex: 1;" onclick="alert('Exportando CSV...')">
+                    📊 Exportar CSV
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen: Settings -->
+    <div id="screen-settings" class="container container-with-nav hidden">
+        <h1 class="mb-6">Configuración</h1>
+
+        <div class="space-y-3">
+            <button class="btn-card">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div style="background: #ccfbf1; padding: 0.5rem; border-radius: 0.5rem;">
+                            <span style="color: #0d9488;">👤</span>
+                        </div>
+                        <div>
+                            <div style="color: #1e293b;">Perfil</div>
+                            <div class="text-sm" style="color: #64748b;">Nombre, email, teléfono</div>
+                        </div>
+                    </div>
+                    <span style="color: #94a3b8;">›</span>
+                </div>
+            </button>
+
+            <button class="btn-card">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div style="background: #e9d5ff; padding: 0.5rem; border-radius: 0.5rem;">
+                            <span style="color: #9333ea;">🔒</span>
+                        </div>
+                        <div>
+                            <div style="color: #1e293b;">Seguridad</div>
+                            <div class="text-sm" style="color: #64748b;">Contraseña y privacidad</div>
+                        </div>
+                    </div>
+                    <span style="color: #94a3b8;">›</span>
+                </div>
+            </button>
+
+            <button class="btn-card">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div style="background: #fecdd3; padding: 0.5rem; border-radius: 0.5rem;">
+                            <span style="color: #e11d48;">📞</span>
+                        </div>
+                        <div>
+                            <div style="color: #1e293b;">Contactos de Emergencia</div>
+                            <div class="text-sm" style="color: #64748b;">Gestiona tus contactos</div>
+                        </div>
+                    </div>
+                    <span style="color: #94a3b8;">›</span>
+                </div>
+            </button>
+
+            <button class="btn-card">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div style="background: #dbeafe; padding: 0.5rem; border-radius: 0.5rem;">
+                            <span style="color: #2563eb;">🌙</span>
+                        </div>
+                        <div>
+                            <div style="color: #1e293b;">Preferencias</div>
+                            <div class="text-sm" style="color: #64748b;">Accesibilidad y sincronización</div>
+                        </div>
+                    </div>
+                    <span style="color: #94a3b8;">›</span>
+                </div>
+            </button>
+
+            <button class="btn-secondary" style="border-color: #f43f5e; color: #e11d48;" onclick="app.logout()">
+                <div class="flex items-center justify-between" style="justify-content: center;">
+                    <span>🚪 Cerrar Sesión</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="text-center" style="margin-top: 1.5rem;">
+            <p class="text-sm" style="color: #64748b;">Versión 1.0.0 (Prototipo)</p>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+        <div class="nav-container">
+            <button class="nav-item" onclick="app.navigateTo('home')" data-nav="home">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+                <span>Inicio</span>
+            </button>
+            <button class="nav-item" onclick="app.navigateTo('crisis')" data-nav="crisis">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                <span>Crisis</span>
+            </button>
+            <button class="nav-item" onclick="app.navigateTo('skills')" data-nav="skills">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+                <span>Habilidades</span>
+            </button>
+            <button class="nav-item" onclick="app.navigateTo('diary')" data-nav="diary">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <span>Diario</span>
+            </button>
+            <button class="nav-item" onclick="app.navigateTo('settings')" data-nav="settings">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>Perfil</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Datos de habilidades DBT por nivel de malestar
+        const CRISIS_SKILLS = [
+            {
+                id: 'ice-dive',
+                name: 'Inmersión en Frío (TIP)',
+                icon: '❄️',
+                minDistress: 7,
+                maxDistress: 10,
+                steps: [
+                    'Llena un recipiente con agua fría y hielo',
+                    'Respira profundo 3 veces',
+                    'Sumerge tu cara en el agua por 15-30 segundos',
+                    'Sal del agua y respira normalmente',
+                    'Repite si es necesario'
+                ]
+            },
+            {
+                id: 'paced-breathing',
+                name: 'Respiración Pausada',
+                icon: '🌬️',
+                minDistress: 4,
+                maxDistress: 9,
+                steps: [
+                    'Encuentra una posición cómoda',
+                    'Inhala contando hasta 4',
+                    'Mantén el aire contando hasta 4',
+                    'Exhala contando hasta 6',
+                    'Repite durante 5 minutos'
+                ]
+            },
+            {
+                id: 'intense-exercise',
+                name: 'Ejercicio Intenso',
+                icon: '🏃',
+                minDistress: 6,
+                maxDistress: 10,
+                steps: [
+                    'Elige un ejercicio: saltar, correr en el lugar, flexiones',
+                    'Hazlo con intensidad por 5-10 minutos',
+                    'Enfócate en las sensaciones físicas',
+                    'Respira profundamente al terminar',
+                    'Observa cómo te sientes ahora'
+                ]
+            },
+            {
+                id: '5-4-3-2-1',
+                name: 'Anclaje 5-4-3-2-1',
+                icon: '👁️',
+                minDistress: 3,
+                maxDistress: 8,
+                steps: [
+                    'Nombra 5 cosas que PUEDES VER',
+                    'Nombra 4 cosas que PUEDES TOCAR',
+                    'Nombra 3 cosas que PUEDES ESCUCHAR',
+                    'Nombra 2 cosas que PUEDES OLER',
+                    'Nombra 1 cosa que PUEDES SABOREAR'
+                ]
+            },
+            {
+                id: 'self-soothe',
+                name: 'Auto-tranquilización',
+                icon: '🌸',
+                minDistress: 2,
+                maxDistress: 7,
+                steps: [
+                    'Vista: Mira algo hermoso (naturaleza, arte)',
+                    'Oído: Escucha música relajante',
+                    'Olfato: Huele algo agradable (vela, perfume)',
+                    'Tacto: Toca algo suave (manta, mascota)',
+                    'Gusto: Saborea algo delicioso mindfully'
+                ]
+            },
+            {
+                id: 'radical-acceptance',
+                name: 'Aceptación Radical',
+                icon: '🕊️',
+                minDistress: 3,
+                maxDistress: 9,
+                steps: [
+                    'Observa la situación sin juzgarla',
+                    'Reconoce: "Es lo que es en este momento"',
+                    'Nota la resistencia en tu cuerpo',
+                    'Respira y relaja conscientemente',
+                    'Repite: "Acepto esta realidad ahora"'
+                ]
+            }
+        ];
+
+        // Aplicación principal
+        const app = {
+            currentScreen: 'welcome',
+            isAuthenticated: false,
+            
+            // Crisis state
+            crisisStep: 'distress-level',
+            distressLevel: 5,
+            currentSkillIndex: 0,
+            currentStepIndex: 0,
+            recommendedSkills: [],
+            
+            // Skills state
+            skillsView: 'catalog',
+            selectedCategory: 'all',
+            
+            // Diary state
+            diaryView: 'list',
+            diaryEntries: [
+                {
+                    id: '1',
+                    date: new Date('2024-01-15'),
+                    emotions: ['Ansiedad', 'Miedo'],
+                    intensity: 7,
+                    thoughts: 'Preocupado por la presentación de mañana'
+                },
+                {
+                    id: '2',
+                    date: new Date('2024-01-14'),
+                    emotions: ['Calma', 'Alegría'],
+                    intensity: 4,
+                    thoughts: 'Me siento bien después de practicar mindfulness'
+                }
+            ],
+
+            init() {
+                this.setupOfflineSimulation();
+                this.renderSkillsContent();
+                this.renderDiaryContent();
+            },
+
+            setupOfflineSimulation() {
+                setInterval(() => {
+                    if (Math.random() > 0.95) {
+                        const isOffline = !document.getElementById('offline-banner').classList.contains('hidden');
+                        if (isOffline) {
+                            document.getElementById('offline-banner').classList.add('hidden');
+                            document.getElementById('syncing-banner').classList.remove('hidden');
+                            setTimeout(() => {
+                                document.getElementById('syncing-banner').classList.add('hidden');
+                            }, 2000);
+                        } else {
+                            document.getElementById('offline-banner').classList.remove('hidden');
+                        }
+                    }
+                }, 5000);
+            },
+
+            navigateTo(screen) {
+                // Ocultar todas las pantallas
+                document.querySelectorAll('[id^="screen-"]').forEach(el => {
+                    el.classList.add('hidden');
+                });
+
+                // Mostrar la pantalla solicitada
+                document.getElementById(`screen-${screen}`).classList.remove('hidden');
+                
+                this.currentScreen = screen;
+
+                // Mostrar/ocultar navegación inferior
+                const showNav = this.isAuthenticated && !['welcome', 'login'].includes(screen);
+                if (showNav) {
+                    document.getElementById('bottom-nav').classList.remove('hidden');
+                    // Actualizar estado activo
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    const activeNav = document.querySelector(`[data-nav="${screen}"]`);
+                    if (activeNav) activeNav.classList.add('active');
+                } else {
+                    document.getElementById('bottom-nav').classList.add('hidden');
+                }
+
+                // Renderizar contenido dinámico según la pantalla
+                if (screen === 'crisis') {
+                    // Reiniciar crisis al entrar
+                    this.crisisStep = 'distress-level';
+                    this.currentSkillIndex = 0;
+                    this.currentStepIndex = 0;
+                    this.renderCrisisContent();
+                } else if (screen === 'skills') {
+                    this.renderSkillsContent();
+                } else if (screen === 'diary') {
+                    this.renderDiaryContent();
+                }
+            },
+
+            handleLogin(e) {
+                e.preventDefault();
+                this.isAuthenticated = true;
+                this.navigateTo('home');
+            },
+
+            handleBiometricLogin() {
+                setTimeout(() => {
+                    this.isAuthenticated = true;
+                    this.navigateTo('home');
+                }, 800);
+            },
+
+            logout() {
+                this.isAuthenticated = false;
+                this.navigateTo('welcome');
+            },
+
+            getRecommendedSkills(distressLevel) {
+                // Filtrar habilidades según el nivel de malestar
+                return CRISIS_SKILLS.filter(skill => 
+                    distressLevel >= skill.minDistress && distressLevel <= skill.maxDistress
+                ).sort(() => Math.random() - 0.5); // Mezclar aleatoriamente
+            },
+
+            startCrisisExercises() {
+                this.recommendedSkills = this.getRecommendedSkills(this.distressLevel);
+                if (this.recommendedSkills.length > 0) {
+                    this.currentSkillIndex = 0;
+                    this.currentStepIndex = 0;
+                    this.crisisStep = 'skill-execution';
+                    this.renderCrisisContent();
+                } else {
+                    alert('No hay habilidades disponibles para este nivel. Intenta ajustar tu nivel de malestar.');
+                }
+            },
+
+            nextStep() {
+                const currentSkill = this.recommendedSkills[this.currentSkillIndex];
+                if (this.currentStepIndex < currentSkill.steps.length - 1) {
+                    this.currentStepIndex++;
+                    this.renderCrisisContent();
+                } else {
+                    // Terminar ejercicio, preguntar si mejoró
+                    this.crisisStep = 'check-improvement';
+                    this.renderCrisisContent();
+                }
+            },
+
+            previousStep() {
+                if (this.currentStepIndex > 0) {
+                    this.currentStepIndex--;
+                    this.renderCrisisContent();
+                }
+            },
+
+            handleImproved() {
+                alert('¡Excelente trabajo! Tu progreso ha sido guardado.');
+                this.crisisStep = 'distress-level';
+                this.currentSkillIndex = 0;
+                this.currentStepIndex = 0;
+                this.renderCrisisContent();
+            },
+
+            handleNotImproved() {
+                // Ir a la siguiente habilidad
+                if (this.currentSkillIndex < this.recommendedSkills.length - 1) {
+                    this.currentSkillIndex++;
+                    this.currentStepIndex = 0;
+                    this.crisisStep = 'skill-execution';
+                    this.renderCrisisContent();
+                } else {
+                    // No hay más habilidades, mostrar contactos de emergencia
+                    this.crisisStep = 'emergency-contacts';
+                    this.renderCrisisContent();
+                }
+            },
+
+            renderCrisisContent() {
+                const container = document.getElementById('crisis-content');
+                
+                if (this.crisisStep === 'distress-level') {
+                    container.innerHTML = `
+                        <div class="mb-8">
+                            <div class="text-center mb-6">
+                                <div style="font-size: 3rem; margin-bottom: 0.75rem;">🆘</div>
+                                <h1 class="mb-2">Modo Crisis</h1>
+                                <p style="color: #64748b;">
+                                    Vamos a ayudarte paso a paso. Respira profundo.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card mb-6">
+                            <h2 class="mb-4">¿Cuál es tu nivel de malestar ahora?</h2>
+                            
+                            <div class="mb-6">
+                                <div class="intensity-display ${this.getDistressColorClass(this.distressLevel)}">
+                                    <div class="intensity-number">${this.distressLevel}</div>
+                                    <div>${this.getDistressLabel(this.distressLevel)}</div>
+                                </div>
+
+                                <input
+                                    type="range"
+                                    min="1"
+                                    max="10"
+                                    value="${this.distressLevel}"
+                                    oninput="app.distressLevel = parseInt(this.value); app.renderCrisisContent();"
+                                />
+                                
+                                <div class="flex justify-between" style="margin-top: 0.5rem;">
+                                    <span class="text-sm" style="color: #64748b;">1 - Tranquilo</span>
+                                    <span class="text-sm" style="color: #64748b;">10 - Crisis</span>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary" onclick="app.startCrisisExercises();">
+                                Continuar →
+                            </button>
+                        </div>
+
+                        ${!this.isAuthenticated ? `
+                            <div class="alert alert-info text-center">
+                                💡 Inicia sesión para guardar tu progreso y acceder a más funciones
+                            </div>
+                        ` : ''}
+                    `;
+                } else if (this.crisisStep === 'skill-execution') {
+                    const currentSkill = this.recommendedSkills[this.currentSkillIndex];
+                    const isLastStep = this.currentStepIndex === currentSkill.steps.length - 1;
+                    
+                    container.innerHTML = `
+                        <div class="mb-6">
+                            <div style="font-size: 3rem; margin-bottom: 0.75rem; text-align: center;">${currentSkill.icon}</div>
+                            <h1 class="mb-2 text-center">${currentSkill.name}</h1>
+                            <p style="color: #64748b; text-align: center;">Sigue los pasos con calma</p>
+                        </div>
+
+                        <!-- Progreso -->
+                        <div class="mb-6">
+                            <div class="progress-container">
+                                ${currentSkill.steps.map((_, index) => `
+                                    <div class="progress-bar ${index <= this.currentStepIndex ? 'active' : ''}"></div>
+                                `).join('')}
+                            </div>
+                            <p class="text-sm text-center" style="color: #64748b;">
+                                Paso ${this.currentStepIndex + 1} de ${currentSkill.steps.length}
+                            </p>
+                        </div>
+
+                        <!-- Contenido del paso -->
+                        <div class="card mb-6">
+                            <div style="font-size: 1.125rem; color: #1e293b; margin-bottom: 1.5rem; min-height: 100px; display: flex; align-items: center; text-align: center;">
+                                ${currentSkill.steps[this.currentStepIndex]}
+                            </div>
+
+                            <!-- Opciones de formato -->
+                            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+                                <button style="flex: 1; background: #ccfbf1; color: #0f766e; padding: 0.5rem 1rem; border-radius: 0.75rem; border: none; cursor: pointer; font-size: 0.875rem;">
+                                    📝 Texto
+                                </button>
+                                <button style="flex: 1; background: #e9d5ff; color: #7c3aed; padding: 0.5rem 1rem; border-radius: 0.75rem; border: none; cursor: pointer; font-size: 0.875rem;">
+                                    🔊 Audio
+                                </button>
+                                <button style="flex: 1; background: #dbeafe; color: #2563eb; padding: 0.5rem 1rem; border-radius: 0.75rem; border: none; cursor: pointer; font-size: 0.875rem;">
+                                    👁️ Visual
+                                </button>
+                            </div>
+
+                            <!-- Navegación -->
+                            <div style="display: flex; gap: 0.75rem;">
+                                ${this.currentStepIndex > 0 ? `
+                                    <button
+                                        onclick="app.previousStep()"
+                                        class="btn-secondary"
+                                        style="flex: 1;"
+                                    >
+                                        Anterior
+                                    </button>
+                                ` : ''}
+                                <button
+                                    onclick="app.nextStep()"
+                                    class="btn-primary"
+                                    style="flex: 1;"
+                                >
+                                    ${isLastStep ? 'Terminar' : 'Siguiente'}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sugerencia -->
+                        <div class="alert alert-info text-center">
+                            💙 Tómate el tiempo que necesites en cada paso
+                        </div>
+                    `;
+                } else if (this.crisisStep === 'check-improvement') {
+                    const currentSkill = this.recommendedSkills[this.currentSkillIndex];
+                    const hasMoreSkills = this.currentSkillIndex < this.recommendedSkills.length - 1;
+                    
+                    container.innerHTML = `
+                        <div style="display: flex; flex-direction: column; justify-content: center; min-height: 70vh;">
+                            <div class="text-center mb-8">
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">🌟</div>
+                                <h1 class="mb-3">¿Cómo te sientes ahora?</h1>
+                                <p style="color: #64748b;">
+                                    Completaste: ${currentSkill.name}
+                                </p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <button
+                                    onclick="app.handleImproved()"
+                                    class="btn-home-action bg-gradient-green"
+                                >
+                                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✓</div>
+                                    <div style="font-size: 1.125rem;">Me siento mejor</div>
+                                </button>
+
+                                <button
+                                    onclick="app.handleNotImproved()"
+                                    class="btn-home-action bg-gradient-orange"
+                                >
+                                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">→</div>
+                                    <div style="font-size: 1.125rem;">
+                                        ${hasMoreSkills ? 'Intentar otra habilidad' : 'Necesito más ayuda'}
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else if (this.crisisStep === 'emergency-contacts') {
+                    container.innerHTML = `
+                        <div class="text-center mb-8">
+                            <div style="font-size: 3rem; margin-bottom: 0.75rem;">🆘</div>
+                            <h1 class="mb-2">Contactos de Emergencia</h1>
+                            <p style="color: #64748b;">
+                                No estás solo/a. Aquí hay personas que pueden ayudarte.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="card" style="border: 2px solid #f43f5e;">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3>Línea de Crisis 24/7</h3>
+                                    <span class="badge" style="background: #fecdd3; color: #e11d48;">Urgente</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span style="color: #64748b;">911</span>
+                                    <button class="btn-primary" style="width: auto; padding: 0.5rem 1.5rem;">
+                                        📞 Llamar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="mb-2">Línea de Prevención del Suicidio</h3>
+                                <div class="flex items-center justify-between">
+                                    <span style="color: #64748b;">1-800-273-8255</span>
+                                    <button class="btn-primary" style="width: auto; padding: 0.5rem 1.5rem;">
+                                        📞 Llamar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="mb-2">Terapeuta DBT</h3>
+                                <div class="flex items-center justify-between">
+                                    <span style="color: #64748b;">Configurar en ajustes</span>
+                                    <button class="btn-secondary" style="width: auto; padding: 0.5rem 1.5rem;">
+                                        Configurar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-secondary mb-6" onclick="app.crisisStep = 'distress-level'; app.renderCrisisContent();">
+                            Volver al inicio
+                        </button>
+
+                        <div style="background: #fef3c7; border: 2px solid #fde68a; border-radius: 0.75rem; padding: 1rem;">
+                            <p class="text-center" style="color: #92400e; font-size: 0.875rem;">
+                                ⚠️ Si estás en peligro inmediato, llama al 911 o acude a urgencias
+                            </p>
+                        </div>
+                    `;
+                }
+            },
+
+            getDistressColorClass(level) {
+                if (level <= 3) return 'bg-gradient-green';
+                if (level <= 5) return 'bg-gradient-yellow';
+                if (level <= 7) return 'bg-gradient-orange';
+                return 'bg-gradient-rose';
+            },
+
+            getDistressLabel(level) {
+                if (level <= 3) return 'Leve';
+                if (level <= 5) return 'Moderado';
+                if (level <= 7) return 'Alto';
+                return 'Muy Alto';
+            },
+
+            renderSkillsContent() {
+                const container = document.getElementById('skills-content');
+                if (this.skillsView === 'catalog') {
+                    container.innerHTML = `
+                        <div class="mb-6">
+                            <h1 class="mb-4">Practicar Habilidades</h1>
+                            
+                            <div class="search-wrapper">
+                                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                <input
+                                    type="text"
+                                    class="search-input"
+                                    placeholder="Buscar habilidad..."
+                                />
+                            </div>
+
+                            <div class="filter-pills">
+                                <button class="filter-pill active">📚 Todas</button>
+                                <button class="filter-pill">❤️ Regulación Emocional</button>
+                                <button class="filter-pill">🧘 Mindfulness</button>
+                                <button class="filter-pill">💪 Tolerancia al Malestar</button>
+                                <button class="filter-pill">💬 Efectividad Interpersonal</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button class="btn-card">
+                                <div class="flex items-start gap-3">
+                                    <div style="font-size: 2rem;">🔄</div>
+                                    <div style="flex: 1;">
+                                        <h3 class="mb-2">Acción Opuesta</h3>
+                                        <p class="text-sm mb-2" style="color: #64748b;">
+                                            Actúa de manera opuesta a tu impulso emocional
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge badge-teal">Regulación Emocional</span>
+                                            <span class="text-xs" style="color: #64748b;">1 ejercicio</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="btn-card">
+                                <div class="flex items-start gap-3">
+                                    <div style="font-size: 2rem;">🧠</div>
+                                    <div style="flex: 1;">
+                                        <h3 class="mb-2">Mente Sabia</h3>
+                                        <p class="text-sm mb-2" style="color: #64748b;">
+                                            Integra la razón y la emoción
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge badge-teal">Mindfulness</span>
+                                            <span class="text-xs" style="color: #64748b;">1 ejercicio</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="btn-card">
+                                <div class="flex items-start gap-3">
+                                    <div style="font-size: 2rem;">🧊</div>
+                                    <div style="flex: 1;">
+                                        <h3 class="mb-2">Habilidades TIP</h3>
+                                        <p class="text-sm mb-2" style="color: #64748b;">
+                                            Temperatura, Intenso ejercicio, Pausar respiración
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge badge-teal">Tolerancia al Malestar</span>
+                                            <span class="text-xs" style="color: #64748b;">1 ejercicio</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="btn-card">
+                                <div class="flex items-start gap-3">
+                                    <div style="font-size: 2rem;">💬</div>
+                                    <div style="flex: 1;">
+                                        <h3 class="mb-2">DEAR MAN</h3>
+                                        <p class="text-sm mb-2" style="color: #64748b;">
+                                            Estrategia para pedir lo que necesitas efectivamente
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge badge-teal">Efectividad Interpersonal</span>
+                                            <span class="text-xs" style="color: #64748b;">1 ejercicio</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+
+            renderDiaryContent() {
+                const container = document.getElementById('diary-content');
+                if (this.diaryView === 'list') {
+                    if (this.diaryEntries.length === 0) {
+                        container.innerHTML = `
+                            <div class="text-center" style="padding: 3rem 0;">
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">📔</div>
+                                <h2 class="mb-2">No hay registros aún</h2>
+                                <p class="mb-6" style="color: #64748b;">
+                                    Comienza a registrar tus emociones para comprender mejor tus patrones
+                                </p>
+                                <button class="btn-primary" onclick="app.diaryView = 'new'; app.renderDiaryContent();">
+                                    Crear primer registro
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        let entriesHTML = '';
+                        this.diaryEntries.forEach(entry => {
+                            const emotionsHTML = entry.emotions.map(e => 
+                                `<span style="background: #60a5fa; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; margin-right: 0.5rem;">${e}</span>`
+                            ).join('');
+                            
+                            entriesHTML += `
+                                <button class="btn-card">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div style="flex: 1;">
+                                            <p class="text-sm mb-2" style="color: #64748b;">
+                                                ${entry.date.toLocaleDateString('es-ES', { 
+                                                    day: 'numeric', 
+                                                    month: 'long', 
+                                                    year: 'numeric',
+                                                    hour: '2-digit',
+                                                    minute: '2-digit'
+                                                })}
+                                            </p>
+                                            <div class="mb-2">${emotionsHTML}</div>
+                                        </div>
+                                        <div style="margin-left: 0.75rem;">
+                                            <div style="background: #fb923c; color: white; width: 3rem; height: 3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                ${entry.intensity}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm" style="color: #64748b;">
+                                        💭 ${entry.thoughts}
+                                    </p>
+                                </button>
+                            `;
+                        });
+
+                        container.innerHTML = `
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h1 class="mb-2">Diario EMO</h1>
+                                    <p class="text-sm" style="color: #64748b;">Registro emocional</p>
+                                </div>
+                                <button 
+                                    onclick="app.diaryView = 'new'; app.renderDiaryContent();"
+                                    class="btn-primary"
+                                    style="width: auto; padding: 0.75rem 1rem; border-radius: 50%;"
+                                >
+                                    +
+                                </button>
+                            </div>
+
+                            <div class="space-y-3">
+                                ${entriesHTML}
+                            </div>
+                        `;
+                    }
+                } else if (this.diaryView === 'new') {
+                    container.innerHTML = `
+                        <button class="back-btn" onclick="app.diaryView = 'list'; app.renderDiaryContent();">
+                            ← Volver
+                        </button>
+
+                        <div class="mb-6">
+                            <h1 class="mb-2">Nuevo Registro</h1>
+                            <p style="color: #64748b;">Describe cómo te sientes ahora</p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label style="display: block; color: #475569; margin-bottom: 0.75rem;">
+                                    ¿Qué emociones estás sintiendo?
+                                </label>
+                                <div class="emotion-grid">
+                                    <button class="emotion-btn">
+                                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">😊</div>
+                                        <div>Alegría</div>
+                                    </button>
+                                    <button class="emotion-btn">
+                                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">😢</div>
+                                        <div>Tristeza</div>
+                                    </button>
+                                    <button class="emotion-btn">
+                                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">😠</div>
+                                        <div>Enojo</div>
+                                    </button>
+                                    <button class="emotion-btn">
+                                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">😰</div>
+                                        <div>Miedo</div>
+                                    </button>
+                                    <button class="emotion-btn">
+                                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">😰</div>
+                                        <div>Ansiedad</div>
+                                    </button>
+                                    <button class="emotion-btn">
+                                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">😌</div>
+                                        <div>Calma</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label style="display: block; color: #475569; margin-bottom: 0.75rem;">
+                                    Intensidad (1-10)
+                                </label>
+                                <div class="intensity-display bg-gradient-orange">
+                                    <div class="intensity-number">5</div>
+                                    <div>Moderada</div>
+                                </div>
+                                <input type="range" min="1" max="10" value="5" />
+                            </div>
+
+                            <div>
+                                <label style="display: block; color: #475569; margin-bottom: 0.5rem;">
+                                    💭 Pensamientos
+                                </label>
+                                <textarea
+                                    placeholder="¿Qué pensamientos tienes?"
+                                    rows="3"
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label style="display: block; color: #475569; margin-bottom: 0.5rem;">
+                                    🫀 Sensaciones físicas
+                                </label>
+                                <textarea
+                                    placeholder="¿Qué sientes en tu cuerpo?"
+                                    rows="3"
+                                ></textarea>
+                            </div>
+
+                            <button class="btn-primary" onclick="app.saveDiaryEntry()">
+                                Guardar registro
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+
+            saveDiaryEntry() {
+                alert('Registro guardado correctamente');
+                this.diaryView = 'list';
+                this.renderDiaryContent();
+            }
+        };
+
+        // Inicializar la aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>
